@@ -20,10 +20,21 @@ fn main() {
                 }
             }
 
-            let mut sorted: Vec<_> = counts.iter().collect();
-            sorted.sort_by_key(|(_, value)| Reverse(*value));
+            let mut sorted_1: Vec<_> = counts.iter().collect();
+            sorted_1.sort_by_key(|(_, value)| Reverse(*value));
 
-            println!("Result : {}", sorted[0].0 * sorted[1].0 * sorted[2].0);
+            println!(
+                "Result day1-1 : {}",
+                sorted_1[0].0 * sorted_1[1].0 * sorted_1[2].0
+            );
+
+            let mut sorted_2: Vec<_> = counts.iter().collect();
+            sorted_2.sort_by_key(|(_, value)| *value);
+
+            println!(
+                "Result day1-2 : {}",
+                sorted_2[0].0 * sorted_2[1].0 * sorted_2[2].0
+            );
         }
         Err(error) => println!("Error while reading file : {error}"),
     }
